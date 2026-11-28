@@ -17,6 +17,10 @@ jobs:
       - name: Unzip project
         run: unzip -o *.zip -d .
 
+      - name: Disable Android backup and remove unused native Cashfree SDK
+        working-directory: dairyfuture-main
+        run: node native-android/prepare-android.cjs
+
       - name: Add Google OAuth deep link intent filter
         run: |
           sed -i '/<\/activity>/i\
@@ -156,7 +160,6 @@ jobs:
               @Override
               public void onCreate(Bundle savedInstanceState) {
                   registerPlugin(DownloadsPlugin.class);
-                  registerPlugin(CashfreeNativePlugin.class);
                   super.onCreate(savedInstanceState);
               }
           }
